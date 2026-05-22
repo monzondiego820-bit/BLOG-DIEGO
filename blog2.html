@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Blog Simuladores de Vuelo - Diego AN</title>
+    <style>
+        
+        .header {
+            background: rgba(78, 2, 85, 0.55);
+            color: #fff;
+            padding: 24px 20px;
+            text-align: center;
+            font-family: "Courier New", monospace;
+            backdrop-filter: blur(4px);
+        }
+
+        
+        .navbar {
+            background: rgba(30, 0, 60, 0.85);
+            padding: 10px 20px;
+        }
+        .navbar a {
+            color: #ddd;
+            text-decoration: none;
+            margin: 0 12px;
+            font-family: "Courier New", monospace;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .navbar a:hover { color: #fff; }
+        .navbar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        
+        .container-flex {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        .columna {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 6px;
+        }
+        .columna img {
+            width: 100%;
+            height: auto;
+            max-width: 300px;
+        }
+
+         
+        .sidebar-badge {
+            margin: 10px 20px;
+        }
+
+       
+        .tarjetas-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;   /* dos mitades iguales */
+            gap: 0;
+            padding: 0 20px 20px;
+        }
+
+        
+        .tarjetas-columna {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 10px;
+        }
+        .tarjetas-columna:first-child {
+            border-right: 2px dashed rgba(6,48,235,0.25);
+        }
+
+        
+        .col-titulo {
+            text-align: center;
+            font-family: "Courier New", monospace;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            background: rgba(6, 48, 235, 0.75);
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        
+        .card {
+            display: flex;
+            flex-direction: row;
+            border: 3px solid #0630ebc2;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+            background: rgba(255,255,255,0.92);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(6,48,235,0.25);
+        }
+        .card-img {
+            width: 130px;
+            min-width: 130px;
+            height: 100%;
+            object-fit: contain;
+            background: #f4f4f4;
+            padding: 8px;
+        }
+        .card-content {
+            padding: 12px 14px;
+        }
+        .card-content h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-family: "Courier New", monospace;
+            color: #0a0a6e;
+        }
+        .card-content p {
+            font-size: 0.82rem;
+            color: #333;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        
+        @media (max-width: 768px) {
+            .tarjetas-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .tarjetas-columna:first-child {
+                border-right: none;
+                border-bottom: 2px dashed rgba(6,48,235,0.25);
+            }
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        .footer-contenido {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+        .footer-seccion {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        .footer-seccion h4 {
+            border-bottom: 2px solid #555;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-seccion ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-seccion a {
+            color: #bbb;
+            text-decoration: none;
+        }
+        .footer-seccion a:hover { color: white; }
+        .copyright {
+            background-color: #222;
+            padding: 10px 0;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body style="background-image: url('https://flightsimulator.azureedge.net/wp-content/uploads/2025/11/MSFS_Limitless_Screenshot_07-scaled.jpg'); background-size: cover; background-attachment: fixed; background-position: center;">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Diego AN</h1>
+        <h2>Simuladores de vuelo profesionales</h2>
+        <h3>Mi blog web</h3>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="https://forums.flightsimulator.com/latest">Inicio</a>
+            <a href="https://www.ast-simulators.com.au/start-here/simulators-explained">Tecnología</a>
+            <a href="https://flightsimcoach.com/blog/how-to-play-msfs-2024/">Educación</a>
+            <a href="https://www.flightsimulator.com/microsoft-flight-simulator-2024/">Contacto</a>
+            <a href="https://www.thrustmaster.com/es-es/Noticias/introduccion-a-microsoft-flight-simulator-2024-guia-para-principiantes/">Tutorial de inicio</a>
+        </div>
+    </nav>
+
+    <div class="container-flex">
+        <div class="columna">
+            <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/capsule_616x353.jpg?t=1777409972" alt="Microsoft Flight Simulator 2020">
+            <h3>Microsoft Flight Simulator</h3>
+            <p>Simulador de vuelo 2020.</p>
+            <a href="https://www.flightsimulator.com/microsoft-flight-simulator-2020/">Sitio oficial</a>
+        </div>
+        <div class="columna">
+            <img src="https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000084899/55b61e840fcbd6c356769d7f44e59a01ef70c59bc1f5eca126de13a52c202670" alt="Aerofly Global">
+            <h3>Aerofly Global</h3>
+            <p>Simulador de vuelo para móviles.</p>
+            <a href="https://www.aerofly.com/">Sitio oficial</a>
+        </div>
+        <div class="columna">
+            <img src="https://m.media-amazon.com/images/I/81F0cFEoDCL._AC_UF1000,1000_QL80_.jpg" alt="X Plane 12">
+            <h3>X-Plane 12</h3>
+            <p>Simulador de vuelo básico para PC.</p>
+            <a href="https://www.x-plane.com/">Sitio oficial</a>
+        </div>
+        <div class="columna">
+            <img src="https://i.blogs.es/f3cf09/mfs-2024-01/375_375.webp" alt="Microsoft Flight Simulator 2024">
+            <h3>Microsoft Flight Simulator 2024</h3>
+            <p>Simulador de vuelo profesional.</p>
+            <a href="https://www.flightsimulator.com/microsoft-flight-simulator-2024/">Sitio oficial</a>
+        </div>
+    </div>
+
+    <div class="sidebar-badge">
+        <div class="card text-white bg-primary mb-0">
+            <div class="card-header">Compañías</div>
+            <div class="card-body py-2">
+                <p class="card-text mb-0">Compañías más importantes en la fabricación de aeronaves</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tarjetas-wrapper">
+
+        <!-- ── COLUMNA IZQUIERDA ── -->
+        <div class="tarjetas-columna">
+            <div class="col-titulo">✈ FABRICANTES PRINCIPALES</div>
+
+            <div class="card">
+                <img src="https://media.printables.com/media/prints/620649/images/4924965_55fa6990-d08c-4e75-a2fe-53efa7577380_71a9cc76-bba3-4684-a14d-bd0dbe4edc76/thumbs/inside/1280x960/png/ba-fb24e03c.webp" alt="Boeing" class="card-img">
+                <div class="card-content">
+                    <h3>BOEING</h3>
+                    <p>Gigante aeroespacial estadounidense que compite directamente con Airbus por el liderazgo global en aviación comercial. Bajo su director ejecutivo Kelly Ortberg, enfoca su estrategia en estabilizar entregas y avanzar en certificaciones de nuevos modelos.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn.freebiesupply.com/logos/large/2x/airbus-1-logo-png-transparent.png" alt="Airbus" class="card-img">
+                <div class="card-content">
+                    <h3>AIRBUS</h3>
+                    <p>Mayor fabricante de aviones comerciales del mundo. Organizada en tres divisiones: Commercial Aircraft, Airbus Helicopters y Airbus Defence and Space. Lidera el mercado global con centros de ensamblaje en Europa, EE. UU. y Asia.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://brandslogos.com/wp-content/uploads/images/large/embraer-logo.png" alt="Embraer" class="card-img">
+                <div class="card-content">
+                    <h3>EMBRAER</h3>
+                    <p>Tercer fabricante de aeronaves comerciales más grande del mundo, líder en aviación regional y ejecutiva de alcance medio. Tiene sede en Brasil y opera con cuatro divisiones: aviación comercial, ejecutiva, defensa y seguridad, y agrícola.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Cessna_Logo.svg/3840px-Cessna_Logo.svg.png" alt="Cessna" class="card-img">
+                <div class="card-content">
+                    <h3>CESSNA</h3>
+                    <p>Uno de los fabricantes más emblemáticos de la aviación general, actualmente integrado en Textron Aviation. Produce aviones de pistón, turbohélices utilitarios y jets ejecutivos de la familia Citation.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/c1/Commercial_Aircraft_Corporation_of_China_logo.svg/1280px-Commercial_Aircraft_Corporation_of_China_logo.svg.png" alt="COMAC" class="card-img">
+                <div class="card-content">
+                    <h3>COMAC</h3>
+                    <p>Compañía aeronáutica estatal de China fundada en 2008 en Shanghái, creada para romper el duopolio de Airbus y Boeing. Su estrategia está respaldada por el gobierno chino para posicionar al país como referente tecnológico aeroespacial.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://www.atr-aircraft.com/wp-content/uploads/2020/11/ATR_logo-1.jpg" alt="ATR" class="card-img">
+                <div class="card-content">
+                    <h3>ATR</h3>
+                    <p>Fabricante líder mundial de aviones regionales turbohélice de menos de 90 asientos (ATR 42 y 72). Alianza entre Airbus y Leonardo con sede en Blagnac, Francia. Destaca por sus bajas emisiones y alta eficiencia.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://1000marcas.net/wp-content/uploads/2021/02/Bombardier-Logo.jpg" alt="Bombardier" class="card-img">
+                <div class="card-content">
+                    <h3>BOMBARDIER</h3>
+                    <p>Empresa canadiense de Montreal, líder mundial en aviación de negocios. Desde 2021 se especializa exclusivamente en jets privados de alto rendimiento: familias Challenger y Global.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Antonov_logo.png" alt="Antonov" class="card-img">
+                <div class="card-content">
+                    <h3>ANTONOV</h3>
+                    <p>Empresa ucraniana líder en transporte aéreo de carga superpesada. Reconocida por el An-225 Mriya, el avión más grande del mundo, destruido en 2022. Opera con flota de An-124 Ruslan y planea reconstruir el Mriya.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Tupolev_Logo_historisch.svg/3840px-Tupolev_Logo_historisch.svg.png" alt="Tupolev" class="card-img">
+                <div class="card-content">
+                    <h3>TUPOLEV</h3>
+                    <p>Empresa rusa heredera de la oficina de diseño soviética OKB-156, fundada en 1922. Ha desarrollado más de 100 modelos y producido más de 18,000 aeronaves para uso civil y militar.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/9/93/Ilyushin_logo.png" alt="Ilyushin" class="card-img">
+                <div class="card-content">
+                    <h3>ILYUSHIN</h3>
+                    <p>Oficina de diseño y fabricante rusa fundada en 1933. Célebre por aviones militares de transporte, aeronaves de ataque y aviones comerciales grandes identificados con el prefijo "Il-". Integrada en United Aircraft Corporation (UAC) desde 2006.</p>
+                </div>
+            </div>
+        </div>
+
+         
+        <div class="tarjetas-columna">
+            <div class="col-titulo">OTROS</div>
+
+           
+            <div class="card">
+                <img src="https://www.digitalcombatsimulator.com/upload/iblock/283/psqpivbhb1070t1andjg8zfkki5xarh1/dcs_home%20page_cover.png" alt="Nuevo" class="card-img">
+                <div class="card-content">
+                    <h3>DCS WORLD</h3>
+                    <p>DCS World (Digital Combat Simulator) representa la cúspide absoluta de la simulación de combate aéreo militar para PC.</p>
+                </div>
+            </div>
+             <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/d/dd/IL-2_Sturmovik_Coverart.png" alt="Nuevo" class="card-img">
+                <div class="card-content">
+                    <h3>IL 2 Sturmovik</h3>
+                    <p>IL-2 Sturmovik es la franquicia de simulación de vuelo de combate de la Segunda Guerra Mundial más longeva y respetada en la historia de los videojuegos para PC.</p>
+                </div>
+            </div>
+             <div class="card">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/667970/ed3d0e7991c6e91203a3b707942ca91439ed0eba/capsule_616x353.jpg?t=1732654698" alt="Nuevo" class="card-img">
+                <div class="card-content">
+                    <h3>VTOL VR</h3>
+                    <p>VTOL VR es un aclamado simulador de vuelo de combate futurista, diseñado de forma exclusiva y desde cero para la Realidad Virtual en PC. </p>
+                </div>
+            </div>
+             <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Infinite_Flight_logo.svg/1280px-Infinite_Flight_logo.svg.png" alt="Nuevo" class="card-img">
+                <div class="card-content">
+                    <h3>INFINITY FLIGHT</h3>
+                    <p>Infinite Flight es uno de los simuladores de vuelo móviles más avanzados y populares del mercado, disponible de forma global para dispositivos móviles iOS y Android.</p>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+
+    
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-seccion">
+                <h4>Blog de simuladores de vuelo</h4>
+                <p>Un simulador de vuelo es un sistema, ya sea por software o hardware, que recrea artificialmente la experiencia de pilotar una aeronave con la mayor precisión posible.</p>
+            </div>
+            <div class="footer-seccion">
+                <h4>Mis Enlaces</h4>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="https://es.flightsim.to/">Servicios</a></li>
+                    <li><a href="https://www.flightsimulator.com/store/">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-seccion">
+                <h4>Contacto</h4>
+                <p>Email: monzondiego820@gmail.com</p>
+                <p>Tel: 3909-7485</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; Microsoft Flight Simulator &nbsp;|&nbsp; &copy; Hecho por Diego
+        </div>
+    </footer>
+
+</body>
+</html>
